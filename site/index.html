@@ -1,153 +1,317 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ClipVault — clipboard history for macOS, Windows and Linux</title>
-  <meta name="description" content="ClipVault saves everything you copy and pastes any earlier clip back with one shortcut. Free, open source, local only." />
-  <link rel="icon" href="icon.png" />
-  <meta property="og:title" content="ClipVault" />
-  <meta property="og:description" content="Clipboard history that lives in your menu bar. Free and open source." />
-  <meta property="og:image" content="https://clipvault.namka.cloud/screenshot.png" />
-  <style>
-    :root {
-      --bg: #f4f4fb; --paper: #fff; --ink: #18172b; --muted: #5d5b78;
-      --brand: #3f37c9; --brand-2: #6366f1; --ochre: #f2a516; --line: #e3e2f0;
-      color-scheme: light dark;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #111018; --paper: #1a1924; --ink: #eceaf6; --muted: #a3a1bd; --line: #2b2a3a; --brand-2: #818cf8; }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 40px; }
-    header { display: flex; align-items: center; gap: 18px; }
-    header img { width: 72px; height: 72px; }
-    h1 { margin: 0; font-size: clamp(32px, 5vw, 44px); letter-spacing: -0.02em; line-height: 1.05; }
-    .tag { margin: 4px 0 0; color: var(--muted); }
-    .lede { font-size: 19px; max-width: 60ch; margin: 28px 0 0; }
-    kbd {
-      font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-      padding: 3px 6px; border: 1px solid var(--line); border-bottom-width: 2px;
-      border-radius: 6px; background: var(--paper);
-    }
-    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
-      border-radius: 10px; font-weight: 650; text-decoration: none; border: 1px solid var(--line);
-      background: var(--paper);
-    }
-    .btn:hover { border-color: var(--brand-2); }
-    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-    .btn.primary:hover { background: #3530b0; }
-    .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
-    .shot { margin: 40px 0 0; }
-    .shot img { width: 100%; height: auto; display: block; border-radius: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 40px; }
-    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
-    .card h3 { margin: 0 0 4px; font-size: 16px; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-    h2 { font-size: 22px; margin: 48px 0 12px; letter-spacing: -0.01em; }
-    ol { padding-left: 20px; margin: 0; }
-    ol li { margin: 6px 0; }
-    .note { border-left: 3px solid var(--ochre); padding: 2px 0 2px 14px; color: var(--muted); margin-top: 14px; }
-    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header>
-      <img src="icon.png" alt="" width="72" height="72" />
-      <div>
-        <h1>ClipVault</h1>
-        <p class="tag">Clipboard history for macOS, Windows and Linux</p>
-      </div>
-    </header>
-
-    <p class="lede">
-      ClipVault sits in your menu bar and saves everything you copy. Press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>V</kbd>,
-      arrow to an earlier clip, hit Enter, and it pastes straight into the app you were using.
-    </p>
-
-    <div class="cta" id="downloads">
-      <a class="btn primary" id="primary" href="https://github.com/AliMora83/ClipVault/releases/latest" target="_blank" rel="noopener">Download</a>
-      <a class="btn" href="https://github.com/AliMora83/ClipVault" target="_blank" rel="noopener">View on GitHub</a>
-    </div>
-    <p class="meta" id="meta">Free and open source (MIT).</p>
-
-    <figure class="shot">
-      <img src="screenshot.png" width="1508" height="556" alt="ClipVault's clip list in light and dark mode, showing code, links and an email address with quick-pick shortcuts" />
-    </figure>
-
-    <section class="grid" aria-label="Features">
-      <div class="card"><h3>One shortcut to paste</h3><p>Open, arrow, Enter. Or quick-pick any of the top nine with ⌘1–9.</p></div>
-      <div class="card"><h3>Search and pin</h3><p>Start typing to filter. Pinned clips are never trimmed or cleared.</p></div>
-      <div class="card"><h3>Skips passwords</h3><p>Ignores clips that 1Password, Bitwarden and KeePassXC mark as concealed.</p></div>
-      <div class="card"><h3>Local only</h3><p>History and usage stats are files on your computer. Nothing leaves your machine.</p></div>
-    </section>
-
-    <h2>Install on a Mac</h2>
-    <ol>
-      <li>Download the <strong>Apple Silicon</strong> build for M-series Macs, or <strong>Intel</strong> for older Macs.</li>
-      <li>Open the .dmg and drag ClipVault into Applications.</li>
-      <li>The first time, right-click ClipVault and choose <strong>Open</strong> (the app isn't code-signed yet).</li>
-      <li>Turn on ClipVault in <strong>System Settings → Privacy &amp; Security → Accessibility</strong> so it can paste, then reopen it.</li>
-    </ol>
-    <p class="note">On Windows there's nothing extra to set up. On Linux (X11), install <code>xdotool</code>.</p>
-
-    <footer>
-      <span>Built by <a href="https://alimora.namka.cloud" target="_top">Ali Mora</a></span>
-      <a href="https://github.com/AliMora83/ClipVault/releases" target="_blank" rel="noopener">All releases</a>
-      <a href="https://github.com/AliMora83/ClipVault/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
-      <span>Inspired by Flycut</span>
-    </footer>
-  </main>
-
-  <script>
-    // Fill the download buttons from the latest published GitHub release.
-    // Asset names include the version, so they can't be hard-coded.
-    (async () => {
-      const cta = document.getElementById('downloads')
-      const primary = document.getElementById('primary')
-      const meta = document.getElementById('meta')
-      try {
-        const res = await fetch('https://api.github.com/repos/AliMora83/ClipVault/releases/latest')
-        if (!res.ok) return
-        const rel = await res.json()
-        const find = (test) => rel.assets.find((a) => test(a.name))
-        const builds = [
-          { os: 'mac', label: 'macOS · Apple Silicon', asset: find((n) => /-arm64\.dmg$/.test(n)) },
-          { os: 'mac', label: 'macOS · Intel', asset: find((n) => /\.dmg$/.test(n) && !/arm64/.test(n)) },
-          { os: 'win', label: 'Windows', asset: find((n) => /\.exe$/.test(n)) },
-          { os: 'linux', label: 'Linux', asset: find((n) => /\.AppImage$/.test(n)) },
-        ].filter((b) => b.asset)
-        if (!builds.length) return
-
-        const ua = navigator.userAgent
-        const os = /Mac/.test(ua) ? 'mac' : /Win/.test(ua) ? 'win' : /Linux/.test(ua) ? 'linux' : 'mac'
-        const main = builds.find((b) => b.os === os) || builds[0]
-
-        primary.href = main.asset.browser_download_url
-        primary.textContent = `Download for ${main.label}`
-        for (const b of builds) {
-          if (b === main) continue
-          const a = document.createElement('a')
-          a.className = 'btn'
-          a.href = b.asset.browser_download_url
-          a.textContent = b.label
-          cta.insertBefore(a, cta.lastElementChild)
-        }
-        const date = new Date(rel.published_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' })
-        meta.textContent = `Version ${rel.tag_name.replace(/^v/, '')} · released ${date} · free and open source (MIT).`
-      } catch {
-        // Offline or rate-limited: the Download button still points at the releases page.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClipVault — clipboard history for macOS, Windows and Linux</title>
+    <meta
+      name="description"
+      content="ClipVault saves everything you copy and pastes any earlier clip back with one shortcut. Free, open source, local only."
+    />
+    <link rel="icon" href="icon.png" />
+    <meta property="og:title" content="ClipVault" />
+    <meta property="og:description" content="Clipboard history that lives in your menu bar. Free and open source." />
+    <meta property="og:image" content="https://clipvault.namka.cloud/screenshot.png" />
+    <style>
+      :root {
+        --bg: #f4f4fb;
+        --paper: #fff;
+        --ink: #18172b;
+        --muted: #5d5b78;
+        --brand: #3f37c9;
+        --brand-2: #6366f1;
+        --ochre: #f2a516;
+        --line: #e3e2f0;
+        color-scheme: light dark;
       }
-    })()
-  </script>
-</body>
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111018;
+          --paper: #1a1924;
+          --ink: #eceaf6;
+          --muted: #a3a1bd;
+          --line: #2b2a3a;
+          --brand-2: #818cf8;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          'Inter',
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 48px 24px 40px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      header img {
+        width: 72px;
+        height: 72px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 5vw, 44px);
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      .tag {
+        margin: 4px 0 0;
+        color: var(--muted);
+      }
+      .lede {
+        font-size: 19px;
+        max-width: 60ch;
+        margin: 28px 0 0;
+      }
+      kbd {
+        font:
+          600 13px/1 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        padding: 3px 6px;
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+        background: var(--paper);
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 28px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-weight: 650;
+        text-decoration: none;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .btn:hover {
+        border-color: var(--brand-2);
+      }
+      .btn.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+      .btn.primary:hover {
+        background: #3530b0;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .shot {
+        margin: 40px 0 0;
+      }
+      .shot img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        margin-top: 40px;
+      }
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .card h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      h2 {
+        font-size: 22px;
+        margin: 48px 0 12px;
+        letter-spacing: -0.01em;
+      }
+      ol {
+        padding-left: 20px;
+        margin: 0;
+      }
+      ol li {
+        margin: 6px 0;
+      }
+      .note {
+        border-left: 3px solid var(--ochre);
+        padding: 2px 0 2px 14px;
+        color: var(--muted);
+        margin-top: 14px;
+      }
+      footer {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <img src="icon.png" alt="" width="72" height="72" />
+        <div>
+          <h1>ClipVault</h1>
+          <p class="tag">Clipboard history for macOS, Windows and Linux</p>
+        </div>
+      </header>
+
+      <p class="lede">
+        ClipVault sits in your menu bar and saves everything you copy. Press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>V</kbd>,
+        arrow to an earlier clip, hit Enter, and it pastes straight into the app you were using.
+      </p>
+
+      <div class="cta" id="downloads">
+        <a
+          class="btn primary"
+          id="primary"
+          href="https://github.com/AliMora83/ClipVault/releases/latest"
+          target="_blank"
+          rel="noopener"
+          >Download</a
+        >
+        <a class="btn" href="https://github.com/AliMora83/ClipVault" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <p class="meta" id="meta">Free and open source (MIT).</p>
+
+      <figure class="shot">
+        <img
+          src="screenshot.png"
+          width="1508"
+          height="556"
+          alt="ClipVault's clip list in light and dark mode, showing code, links and an email address with quick-pick shortcuts"
+        />
+      </figure>
+
+      <section class="grid" aria-label="Features">
+        <div class="card">
+          <h3>One shortcut to paste</h3>
+          <p>Open, arrow, Enter. Or quick-pick any of the top nine with ⌘1–9.</p>
+        </div>
+        <div class="card">
+          <h3>Search and pin</h3>
+          <p>Start typing to filter. Pinned clips are never trimmed or cleared.</p>
+        </div>
+        <div class="card">
+          <h3>Skips passwords</h3>
+          <p>Ignores clips that 1Password, Bitwarden and KeePassXC mark as concealed.</p>
+        </div>
+        <div class="card">
+          <h3>Local only</h3>
+          <p>History and usage stats are files on your computer. Nothing leaves your machine.</p>
+        </div>
+      </section>
+
+      <h2>Install on a Mac</h2>
+      <ol>
+        <li>
+          Download the <strong>Apple Silicon</strong> build for M-series Macs, or <strong>Intel</strong> for older Macs.
+        </li>
+        <li>Open the .dmg and drag ClipVault into Applications.</li>
+        <li>The first time, right-click ClipVault and choose <strong>Open</strong> (the app isn't code-signed yet).</li>
+        <li>
+          Turn on ClipVault in <strong>System Settings → Privacy &amp; Security → Accessibility</strong> so it can
+          paste, then reopen it.
+        </li>
+      </ol>
+      <p class="note">On Windows there's nothing extra to set up. On Linux (X11), install <code>xdotool</code>.</p>
+
+      <footer>
+        <span>Built by <a href="https://alimora.namka.cloud" target="_top">Ali Mora</a></span>
+        <a href="https://github.com/AliMora83/ClipVault/releases" target="_blank" rel="noopener">All releases</a>
+        <a href="https://github.com/AliMora83/ClipVault/blob/main/CHANGELOG.md" target="_blank" rel="noopener"
+          >Changelog</a
+        >
+        <span>Inspired by Flycut</span>
+      </footer>
+    </main>
+
+    <script>
+      // Fill the download buttons from the latest published GitHub release.
+      // Asset names include the version, so they can't be hard-coded.
+      (async () => {
+        const cta = document.getElementById('downloads');
+        const primary = document.getElementById('primary');
+        const meta = document.getElementById('meta');
+        try {
+          const res = await fetch('https://api.github.com/repos/AliMora83/ClipVault/releases/latest');
+          if (!res.ok) return;
+          const rel = await res.json();
+          const find = (test) => rel.assets.find((a) => test(a.name));
+          const builds = [
+            { os: 'mac', label: 'macOS · Apple Silicon', asset: find((n) => /-arm64\.dmg$/.test(n)) },
+            { os: 'mac', label: 'macOS · Intel', asset: find((n) => /\.dmg$/.test(n) && !/arm64/.test(n)) },
+            { os: 'win', label: 'Windows', asset: find((n) => /\.exe$/.test(n)) },
+            { os: 'linux', label: 'Linux', asset: find((n) => /\.AppImage$/.test(n)) },
+          ].filter((b) => b.asset);
+          if (!builds.length) return;
+
+          const ua = navigator.userAgent;
+          const os = /Mac/.test(ua) ? 'mac' : /Win/.test(ua) ? 'win' : /Linux/.test(ua) ? 'linux' : 'mac';
+          const main = builds.find((b) => b.os === os) || builds[0];
+
+          primary.href = main.asset.browser_download_url;
+          primary.textContent = `Download for ${main.label}`;
+          for (const b of builds) {
+            if (b === main) continue;
+            const a = document.createElement('a');
+            a.className = 'btn';
+            a.href = b.asset.browser_download_url;
+            a.textContent = b.label;
+            cta.insertBefore(a, cta.lastElementChild);
+          }
+          const date = new Date(rel.published_at).toLocaleDateString('en-ZA', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          });
+          meta.textContent = `Version ${rel.tag_name.replace(/^v/, '')} · released ${date} · free and open source (MIT).`;
+        } catch {
+          // Offline or rate-limited: the Download button still points at the releases page.
+        }
+      })();
+    </script>
+  </body>
 </html>
